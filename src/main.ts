@@ -6,10 +6,8 @@ import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "./style.css";
 import 'leaflet/dist/leaflet.css';
 
-
-
-function getRequiredElement<T extends HTMLElement>(selector: string): T {
-  const element = document.querySelector<T>(selector);
+function getRequiredElement<Type extends HTMLElement>(selector: string): Type {
+  const element = document.querySelector<Type>(selector);
   if (!element) {
     throw new Error(`Required DOM element not found: ${selector}`);
   }

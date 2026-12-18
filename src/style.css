@@ -8,11 +8,11 @@ body {
 
 /* Custom Theme Helpers */
 .bg-dark-charcoal {
-  background-color: #181a1b !important;
+  background-color: #181a1b;
 }
 
 .bg-dark-surface {
-  background-color: #232729 !important;
+  background-color: #232729;
 }
 
 .text-emerald-muted {
@@ -26,12 +26,10 @@ body {
 
 /* Header Banner */
 .tracker-header {
-  background: linear-gradient(
-    135deg,
-    #142620 0%,
-    #1f2426 55%,
-    #0f3d2e 100%
-  );
+  background: linear-gradient(135deg,
+      #142620 0%,
+      #1f2426 55%,
+      #0f3d2e 100%);
   border-bottom: 1px solid #3a4044;
   z-index: 1000;
 }
@@ -52,11 +50,11 @@ body {
 }
 
 .tracker-input:hover {
-  background-color: #2c3134 !important;
+  background-color: #2c3134;
 }
 
 .tracker-input:focus {
-  background-color: #2c3134 !important;
+  background-color: #2c3134;
   box-shadow: inset 0 0 0 2px #10b981;
   color: #ffffff;
 }
@@ -82,7 +80,7 @@ body {
 /* Floating Info Card */
 .info-card-float {
   max-width: 1110px;
-  border-color: #3a4044 !important;
+  border-color: #3a4044;
   transform: translateY(45%);
   margin-top: -1.5rem;
 }
@@ -130,19 +128,19 @@ body {
 }
 
 /* Dark Theme Leaflet Attribution Control */
-.leaflet-control-attribution {
-  background-color: #232729 !important;
-  color: #9ca3af !important;
+.tracker-map.leaflet-container .leaflet-control-attribution {
+  background-color: #232729;
+  color: #9ca3af;
   border-top-left-radius: 6px;
 }
 
-.leaflet-control-attribution a {
-  color: #6ee7b7 !important;
+.tracker-map.leaflet-container .leaflet-control-attribution a {
+  color: #6ee7b7;
 }
 
-.leaflet-control-attribution a:hover,
-.leaflet-control-attribution a:focus-visible {
-  color: #10b981 !important;
+.tracker-map.leaflet-container .leaflet-control-attribution a:hover,
+.tracker-map.leaflet-container .leaflet-control-attribution a:focus-visible {
+  color: #10b981;
 }
 
 /* Map Tile Light/Dark Toggle Button */
