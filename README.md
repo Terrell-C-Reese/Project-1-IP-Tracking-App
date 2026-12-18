@@ -1,5 +1,7 @@
 # IP Address Tracker
 
+> *README structure adapted from [Othneil Drew's Best-README-Template](https://github.com/othneildrew/Best-README-Template) and [GitHub Flavored Markdown](https://github.github.com/gfm/).*
+
 A responsive, accessible web application that locates IPv4 addresses, IPv6 addresses, and domain names on an interactive map. On initial load, the app detects the visitor's public IP address and renders its geolocation details, timezone, ISP, and coordinates.
 
 ## Live Demo & Preview
@@ -318,4 +320,3 @@ const customIcon = L.divIcon({
 **Terrell C. Reese**
 
 * GitHub: @Terrell-C-Reese
-
