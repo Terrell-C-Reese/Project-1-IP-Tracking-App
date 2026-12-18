@@ -15,7 +15,7 @@ export class IpifyApiError extends Error {
 }
 
 const API_KEY: string = import.meta.env.VITE_IPIFY_API_KEY ?? "";
-const GEO_BASE_URL = "https://" + "geo.ipify.org/api/v2/country";
+const GEO_BASE_URL = "https://" + "geo.ipify.org/api/v2/country,city";
 const BALANCE_URL = "https://" + "geo.ipify.org/service/account-balance";
 const NOMINATIM_BASE_URL = "https://" + "nominatim.openstreetmap.org/search";
 
@@ -58,12 +58,16 @@ function mapIpifyHttpError(status: number): string {
 }
 
 async function resolveFallbackCoords(
+  city: string | undefined,
   region: string,
   country: string,
   signal?: AbortSignal
 ): Promise<{ lat: number; lng: number }> {
   const geoUrl = new URL(NOMINATIM_BASE_URL);
-  geoUrl.searchParams.set("q", `${region}, ${country}`);
+  geoUrl.searchParams.set(
+    "q",
+    [city, region, country].filter(Boolean).join(", ")
+  );
   geoUrl.searchParams.set("format", "json");
   geoUrl.searchParams.set("limit", "1");
 
@@ -113,6 +117,7 @@ export async function fetchIpGeolocation(
     typeof data.location.lng !== "number"
   ) {
     const coords = await resolveFallbackCoords(
+      data.location.city,
       data.location.region,
       data.location.country,
       signal
