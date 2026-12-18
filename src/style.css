@@ -1,0 +1,181 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap");
+
+body {
+  font-family: "Rubik", sans-serif;
+  background-color: #181a1b;
+  color: #f8f9fa;
+}
+
+/* Custom Theme Helpers */
+.bg-dark-charcoal {
+  background-color: #181a1b !important;
+}
+
+.bg-dark-surface {
+  background-color: #232729 !important;
+}
+
+.text-emerald-muted {
+  color: #6ee7b7;
+}
+
+.tracking-wide {
+  letter-spacing: 1.75px;
+  font-size: 0.72rem;
+}
+
+/* Header Banner */
+.tracker-header {
+  background: linear-gradient(
+    135deg,
+    #142620 0%,
+    #1f2426 55%,
+    #0f3d2e 100%
+  );
+  border-bottom: 1px solid #3a4044;
+  z-index: 1000;
+}
+
+/* Search Input & Button Hover/Focus States */
+.search-wrapper {
+  max-width: 555px;
+}
+
+.tracker-input {
+  color: #f8f9fa;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tracker-input::placeholder {
+  color: #9ca3af;
+  font-size: 1rem;
+}
+
+.tracker-input:hover {
+  background-color: #2c3134 !important;
+}
+
+.tracker-input:focus {
+  background-color: #2c3134 !important;
+  box-shadow: inset 0 0 0 2px #10b981;
+  color: #ffffff;
+}
+
+.btn-emerald {
+  background-color: #10b981;
+  color: #0b1914;
+  border: none;
+  width: 58px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-emerald:hover,
+.btn-emerald:focus-visible {
+  background-color: #059669;
+  color: #ffffff;
+}
+
+.error-slot {
+  min-height: 1.35rem;
+}
+
+/* Floating Info Card */
+.info-card-float {
+  max-width: 1110px;
+  border-color: #3a4044 !important;
+  transform: translateY(45%);
+  margin-top: -1.5rem;
+}
+
+/* Desktop Vertical Dividers */
+@media (min-width: 768px) {
+  .border-end-md {
+    border-right: 1px solid #3a4044;
+  }
+}
+
+/* Mobile Card Offset Adjustment */
+@media (max-width: 767.98px) {
+  .info-card-float {
+    transform: translateY(35%);
+    margin-top: -2.25rem;
+  }
+}
+
+
+/* Map & Accessible Custom Pin */
+.tracker-map {
+  width: 100%;
+  height: calc(100vh - 260px);
+  min-height: 420px;
+  z-index: 1;
+}
+
+.tracker-map:focus-visible {
+  outline: 3px solid #10b981;
+  outline-offset: -3px;
+}
+
+.custom-pin {
+  cursor: pointer;
+}
+
+.custom-pin svg {
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.custom-pin:hover svg {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 4px 8px #10b9818c);
+}
+
+/* Dark Theme Leaflet Attribution Control */
+.leaflet-control-attribution {
+  background-color: #232729 !important;
+  color: #9ca3af !important;
+  border-top-left-radius: 6px;
+}
+
+.leaflet-control-attribution a {
+  color: #6ee7b7 !important;
+}
+
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus-visible {
+  color: #10b981 !important;
+}
+
+/* Map Tile Light/Dark Toggle Button */
+.map-theme-btn {
+  background-color: #232729;
+  color: #f8f9fa;
+  border: 1px solid #3a4044;
+  border-radius: 10px;
+  padding: 0.5rem 0.85rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.map-theme-btn:hover {
+  background-color: #2c3134;
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+.map-theme-btn:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+  background-color: #2c3134;
+  color: #ffffff;
+}
+
+.map-theme-btn[aria-pressed="true"] {
+  background-color: #10b981;
+  border-color: #10b981;
+  color: #0b1914;
+}
+
+.map-theme-btn[aria-pressed="true"]:hover {
+  background-color: #059669;
+  border-color: #059669;
+  color: #ffffff;
+}
