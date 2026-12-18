@@ -75,13 +75,13 @@ export class MapManager {
     this.map.addControl(new ThemeControl());
   }
 
-    public toggleTheme(): void {
-      this.currentTheme = this.currentTheme === "dark" ? "light" : "dark";
-      const isLight = this.currentTheme === "light";
+  public toggleTheme(): void {
+    this.currentTheme = this.currentTheme === "dark" ? "light" : "dark";
+    const isLight = this.currentTheme === "light";
 
-      this.tileLayer.setUrl(TILE_URLS[this.currentTheme]);
+    this.tileLayer.setUrl(TILE_URLS[this.currentTheme]);
 
-      if (this.toggleButton) {
+    if (this.toggleButton) {
       this.toggleButton.setAttribute("aria-pressed", String(isLight));
       this.toggleButton.setAttribute(
         "aria-label",
