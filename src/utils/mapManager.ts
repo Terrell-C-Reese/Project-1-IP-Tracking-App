@@ -3,15 +3,11 @@ import "leaflet/dist/leaflet.css";
 
 export type MapTheme = "dark" | "light";
 
-const TILE_URLS: Record<MapTheme, string> = {
-  dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-  light: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-};
+const TILE_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 
 export class MapManager {
   private map: L.Map;
   private marker: L.Marker;
-  private tileLayer: L.TileLayer;
   private currentTheme: MapTheme = "dark";
   private toggleButton: HTMLButtonElement | null = null;
 
@@ -22,11 +18,12 @@ export class MapManager {
     this.map = L.map(containerId, {
       zoomControl: false,
     }).setView(initialCoords, 13);
+    this.map.getContainer().classList.add("map-theme-dark");
 
-    this.tileLayer = L.tileLayer(TILE_URLS.dark, {
+    L.tileLayer(TILE_URL, {
       maxZoom: 19,
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(this.map);
 
     const customIcon = L.divIcon({
@@ -79,7 +76,9 @@ export class MapManager {
     this.currentTheme = this.currentTheme === "dark" ? "light" : "dark";
     const isLight = this.currentTheme === "light";
 
-    this.tileLayer.setUrl(TILE_URLS[this.currentTheme]);
+    this.map
+      .getContainer()
+      .classList.toggle("map-theme-dark", !isLight);
 
     if (this.toggleButton) {
       this.toggleButton.setAttribute("aria-pressed", String(isLight));
@@ -100,5 +99,3 @@ export class MapManager {
     this.map.invalidateSize();
   }
 }
-
-

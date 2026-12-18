@@ -109,6 +109,10 @@ body {
   z-index: 1;
 }
 
+.tracker-map.map-theme-dark .leaflet-tile {
+  filter: invert(100%) hue-rotate(180deg) brightness(0.8) contrast(0.9);
+}
+
 .tracker-map:focus-visible {
   outline: 3px solid #10b981;
   outline-offset: -3px;
