@@ -100,3 +100,5 @@ export class MapManager {
     this.map.invalidateSize();
   }
 }
+
+
