@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP Address Tracker</title>
+  <script type="module" src="/src/main.ts" defer></script>
+</head>
+
+<body class="d-flex flex-column vh-100 bg-dark-charcoal text-light">
+  <!-- Top Banner & Search Landmark -->
+  <header class="tracker-header pt-4 px-3 text-center position-relative" role="banner"
+    aria-label="IP Address Tracker Header and Search">
+    <div class="container">
+      <h1 id="app-title" class="h2 fw-medium text-white mb-4">
+        IP Address Tracker
+      </h1>
+
+      <!-- Search Form -->
+      <form id="search-form" class="mx-auto search-wrapper" role="search" aria-labelledby="app-title" novalidate>
+        <div class="input-group input-group-lg shadow-lg rounded-4 overflow-hidden">
+          <label for="ip-input" class="visually-hidden">
+            Enter an IPv4 address, IPv6 address, or domain name
+          </label>
+          <input type="text" id="ip-input"
+            class="form-control border-0 bg-dark-surface text-white px-4 py-3 tracker-input"
+            placeholder="Search for any IP address or domain" aria-label="Search for any IP address or domain"
+            aria-describedby="search-help error-message" autocomplete="off" />
+          <button type="submit"
+            class="btn btn-emerald px-4 d-flex align-items-center justify-content-center tracker-btn"
+            aria-label="Submit IP address or domain search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="14" aria-hidden="true" focusable="false">
+              <path fill="none" stroke="currentColor" stroke-width="3" d="M2 1l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+        <span id="search-help" class="visually-hidden">
+          Press Enter or activate the submit button to locate the IP address or domain on the map.
+        </span>
+      </form>
+
+      <p id="search-status" class="small text-light mt-2 mb-0" role="status" aria-live="polite"></p>
+
+      <!-- Accessible Error Alert Region -->
+      <p id="error-message" class="text-warning small fw-medium mt-2 mb-0 error-slot" role="alert" aria-live="assertive"
+        aria-atomic="true"></p>
+
+      <!-- Floating Geolocation Results Card -->
+      <section class="card bg-dark-surface border border-secondary-subtle rounded-4 shadow-lg mx-auto info-card-float"
+        aria-label="Geolocation Results Summary" aria-live="polite">
+        <div class="card-body p-4 p-md-4">
+          <div class="row g-3 g-md-0 text-center text-md-start align-items-stretch">
+            <div class="col-12 col-md-3 px-md-4 border-end-md">
+              <span id="label-ip"
+                class="d-block text-uppercase fw-bold small tracking-wide text-emerald-muted mb-1 mb-md-2">
+                IP Address
+              </span>
+              <p id="ip-display" class="h4 fw-medium text-white mb-0 text-break" aria-labelledby="label-ip">
+                --
+              </p>
+            </div>
+
+            <div class="col-12 col-md-3 px-md-4 border-end-md">
+              <span id="label-location"
+                class="d-block text-uppercase fw-bold small tracking-wide text-emerald-muted mb-1 mb-md-2">
+                Location
+              </span>
+              <p id="location-display" class="h4 fw-medium text-white mb-0 text-break" aria-labelledby="label-location">
+                --
+              </p>
+            </div>
+
+            <div class="col-12 col-md-3 px-md-4 border-end-md">
+              <span id="label-timezone"
+                class="d-block text-uppercase fw-bold small tracking-wide text-emerald-muted mb-1 mb-md-2">
+                Timezone
+              </span>
+              <p id="timezone-display" class="h4 fw-medium text-white mb-0 text-break" aria-labelledby="label-timezone">
+                --
+              </p>
+            </div>
+
+            <div class="col-12 col-md-3 px-md-4">
+              <span id="label-isp"
+                class="d-block text-uppercase fw-bold small tracking-wide text-emerald-muted mb-1 mb-md-2">
+                ISP
+              </span>
+              <p id="isp-display" class="h4 fw-medium text-white mb-0 text-break" aria-labelledby="label-isp">
+                --
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <!-- Interactive Map Landmark -->
+  <main id="map" class="flex-grow-1 w-100 tracker-map" role="region"
+    aria-label="Interactive geolocation map showing the searched IP address coordinates" tabindex="0"></main>
+  <!-- Main TypeScript Entry Point (Compiled by Vite) -->
+  
+</body>
+
+</html>
