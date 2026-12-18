@@ -8,6 +8,7 @@ A responsive, accessible web application that locates IPv4 addresses, IPv6 addre
 
 * **Live Application:** https://terrell-c-reese.github.io/Project-1-IP-Tracking-App/
 * **Repository:** https://github.com/Terrell-C-Reese/Project-1-IP-Tracking-App
+* **Presentation:** https://shorturl.at/Uq7vx
 
 ![IP Address Tracker Preview](./public/screenshot.png)
 
