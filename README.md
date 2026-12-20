@@ -12,7 +12,6 @@ A responsive, accessible web application that locates IPv4 addresses, IPv6 addre
 
 ![IP Address Tracker Preview](./public/screenshot.png)
 
-> **Tip:** Save a screenshot of your deployed application as `screenshot.png` inside your `public/` folder (or update the path above) so it renders automatically on GitHub.
 
 ---
 
